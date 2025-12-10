@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Spillerprofil 001</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Enkel, ren stil */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0b1120;
+      color: #e5e7eb;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .header {
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #facc15;
+    }
+
+    .header p {
+      margin-top: 8px;
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #facc15;
+    }
+
+    .info-main {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .info-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #facc15, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0b1120;
+      text-transform: uppercase;
+    }
+
+    .info-text h3 {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .info-text p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .info-label {
+      color: #9ca3af;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .info-value {
+      font-weight: 600;
+    }
+
+    .strengths {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .tag-list {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: 999px;
+      padding: 4px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    /* Video */
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 */
+      border-radius: 14px;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      margin-top: 8px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-hint {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    /* Bildegalleri */
+
+    .gallery {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 800px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .footer {
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: #6b7280;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Topptekst -->
+    <header class="header">
+      <h1>spillerprofil</h1>
+      <p>Presentasjon av fotballspiller med nøkkeltall, video og galleri.</p>
+    </header>
+
+    <main class="grid">
+      <!-- VENSTRE: INFOKORT -->
+      <section class="card">
+        <h2>Spillerinfo</h2>
+
+        <div class="info-main">
+          <div class="info-avatar">
+            <!-- Initialer – endre etter navn -->
+            AB
+          </div>
+          <div class="info-text">
+            <!-- NAVN & KLUBB -->
+            <h3>Oscar Skari-Hansen</h3>
+            <p>Midtbane · Fredrikstad FK2</p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div>
+            <div class="info-label">alder</div>
+            <div class="info-value">18 år</div>
+          </div>
+          <div>
+            <div class="info-label">posisjon</div>
+            <div class="info-value">Sentral midtbane</div>
+          </div>
+          <div>
+            <div class="info-label">høyde</div>
+            <div class="info-value">182 cm</div>
+          </div>
+          <div>
+            <div class="info-label">fot</div>
+            <div class="info-value">Høyre</div>
+          </div>
+          <div>
+            <div class="info-label">kamper 24/25</div>
+            <div class="info-value">21</div>
+          </div>
+          <div>
+            <div class="info-label">mål 24/25</div>
+            <div class="info-value">7</div>
+          </div>
+          <div>
+            <div class="info-label">assist 24/25</div>
+            <div class="info-value">9</div>
+          </div>
+          <div>
+            <div class="info-label">draktnummer</div>
+            <div class="info-value">8</div>
+          </div>
+        </div>
+
+        <div class="strengths">
+          <strong>Styrker:</strong>
+          <p>
+            Stor løpskapasitet, gjennombruddspasninger, overblikk og ro med ball.
+            God i gjenvinning og i høyt press.
+          </p>
+
+          <div class="tag-list">
+            <span class="tag">boks til boks</span>
+            <span class="tag">presspiller</span>
+            <span class="tag">spilleforståelse</span>
+            <span class="tag">kapteinsemne</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HØYRE: VIDEO + BILDER -->
+      <section class="card">
+        <h2>video og bilder</h2>
+
+        <!-- VIDEOFELT -->
+        <div>
+          <div class="info-label">highlight-video</div>
+          <div class="video-wrapper">
+            <!-- BYTT UT src MED DIN EGEN YOUTUBE-LENKE -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_HER"
+              title="Highlight video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-hint">
+            Bytt ut <code>VIDEO_ID_HER</code> med ID-en fra YouTube-lenken (det som står etter <code>v=</code>).
+          </p>
+        </div>
+
+        <!-- BILDEGALLERI -->
+        <div style="margin-top: 20px;">
+          <div class="info-label">bildegalleri</div>
+          <div class="gallery">
+            <!-- BYTT UT src MED EGNE BILDER -->
+            <img src="images/kamp_1.jpg" alt="Spiller i aksjon kamp 1">
+            <img src="images/kamp_2.jpg" alt="Spiller i aksjon kamp 2">
+            <img src="images/portrett_1.jpg" alt="Portrettbilde spiller">
+            <img src="images/trening_1.jpg" alt="Spiller på trening">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      © 2025 Spillerprofil · Kontakt agent/klubb for mer informasjon.
+    </footer>
+  </div>
+</body>
+</html>
